@@ -1,84 +1,151 @@
-# 🚀 Personal Fastfetch Configurations
+<div align="center">
 
-A collection of highly customized `fastfetch` configurations tailored for different terminal environments and aesthetics. This setup includes dynamic switching between image-based and ASCII-based layouts.
+# Fastfetch Configurations
 
-## 📁 Configuration Overview
+<sub>Modular System Info Presets &middot; Kitty Graphics Logos &middot; Tmux ASCII Fallback</sub>
 
-| Config | Logo Type | Image/Source | Best For |
+<br />
+
+[![Fastfetch](https://img.shields.io/badge/Fastfetch-JSONC-a1d39a?style=for-the-badge&labelColor=10140f)](https://github.com/fastfetch-cli/fastfetch)
+[![Terminal](https://img.shields.io/badge/Protocol-Kitty%20Direct-a6d395?style=for-the-badge&logo=kitty&logoColor=a6d395&labelColor=10140f)](https://github.com/Bimbok/kitty)
+[![OS](https://img.shields.io/badge/OS-Arch%20Linux-a0cfd4?style=for-the-badge&logo=archlinux&logoColor=a0cfd4&labelColor=10140f)](https://archlinux.org)
+[![Hyprland](https://img.shields.io/badge/Setup-Hyprland-294f1f?style=for-the-badge&logo=hyprland&logoColor=a1d39a&labelColor=10140f)](https://github.com/Bimbok/hypr)
+
+<p>
+  <a href="#previews">Previews</a> &middot;
+  <a href="#presets">Presets</a> &middot;
+  <a href="#startup">Startup</a> &middot;
+  <a href="#setup">Setup</a> &middot;
+  <a href="#ecosystem">Ecosystem</a>
+</p>
+
+---
+
+## Previews
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="sample/compact-aoi.png" alt="Compact Aoi Layout" /><br />
+      <sub><b>Compact Minimal Preset</b> &mdash; <code>config-aoi.jsonc</code> in floating kitty</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="sample/detailed-mitsuri.png" alt="Detailed Mitsuri Layout" /><br />
+      <sub><b>Full System Preset</b> &mdash; <code>config.jsonc</code> with grouped tree &amp; bars</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Presets
+
+| Config | Layout Style | Logo Source | Notes |
 | :--- | :--- | :--- | :--- |
-| **`config.jsonc`** | `kitty-direct` | `anya.png` | Standard high-detail system info. |
-| **`config-marin.jsonc`** | `kitty-direct` | `marin.png` | Clean, modern layout for Kitty/Ghostty. |
-| **`config-tmux.jsonc`** | `file` (ASCII) | `ascii.txt` | Tmux sessions or low-resource shells. |
+| `config.jsonc` | Detailed Tree + Bars | `mitsuri.png` (`kitty-direct`) | Grouped OS, DE/WM, and Hardware sections with CPU temp, Zram, OpenGL, and Vulkan |
+| `config-aoi.jsonc` | Compact Minimal | `aoi.png` (`kitty-direct`) | Short lowercase keys (`os`, `ker`, `pkgs`, `sh`, `wm`, `up`, `cpu`, `ram`, `disk`) + color icons |
+| `config-pinky.jsonc` | Compact Minimal | `pinky.png` (`kitty-direct`) | Compact layout tuned for `pinky.png` (`23x12`) |
+| `config-rio.jsonc` | Compact Minimal | `rio.png` (`kitty-direct`) | Compact layout tuned for `rio.png` (`25x12`) |
+| `config-hakuri.jsonc` | Compact Minimal | `hakuri.png` (`kitty-direct`) | Compact layout tuned for `hakuri.png` (`20x10`) |
+| `config-mio.jsonc` | Compact Minimal | `mio.png` (`kitty-direct`) | Compact layout tuned for `mio.png` (`28x10`) |
+| `config-marin.jsonc` | Compact Minimal | `marin.png` (`kitty-direct`) | Compact layout tuned for `marin.png` (`20x11`) |
+| `config-rem.jsonc` | Compact Minimal | `demon-rem.png` (`kitty-direct`) | Compact layout tuned for `demon-rem.png` (`19x10`) |
+| `config-emilia.jsonc` | Compact Icon Keys | `emilia.png` (`kitty-direct`) | Nerd Font icon keys with custom hex colors |
+| `config-tmux.jsonc` | Tmux ASCII | `ascii.txt` (`file`) | Lightweight ASCII fallback when inside a Tmux session |
+
+<br />
+
+<details>
+<summary><strong>Inspect bundled logo assets</strong></summary>
+
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="mitsuri.png" alt="mitsuri.png" width="160" /><br /><sub><code>mitsuri.png</code></sub></td>
+    <td align="center" width="25%"><img src="aoi.png" alt="aoi.png" width="160" /><br /><sub><code>aoi.png</code></sub></td>
+    <td align="center" width="25%"><img src="pinky.png" alt="pinky.png" width="160" /><br /><sub><code>pinky.png</code></sub></td>
+    <td align="center" width="25%"><img src="rio.png" alt="rio.png" width="160" /><br /><sub><code>rio.png</code></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="hakuri.png" alt="hakuri.png" width="160" /><br /><sub><code>hakuri.png</code></sub></td>
+    <td align="center" width="25%"><img src="mio.png" alt="mio.png" width="160" /><br /><sub><code>mio.png</code></sub></td>
+    <td align="center" width="25%"><img src="marin.png" alt="marin.png" width="160" /><br /><sub><code>marin.png</code></sub></td>
+    <td align="center" width="25%"><img src="demon-rem.png" alt="demon-rem.png" width="160" /><br /><sub><code>demon-rem.png</code></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="emilia.png" alt="emilia.png" width="160" /><br /><sub><code>emilia.png</code></sub></td>
+    <td align="center" width="33%"><img src="anya.png" alt="anya.png" width="160" /><br /><sub><code>anya.png</code></sub></td>
+    <td align="center" width="33%"><img src="frieren.png" alt="frieren.png" width="160" /><br /><sub><code>frieren.png</code></sub></td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
-### 1. 🖼️ Marin Layout (`config-marin.jsonc`)
-Designed specifically for modern terminals like **Kitty** or **Ghostty**. It uses the `kitty-direct` protocol to render a high-quality image of Marin Kitagawa.
-- **Key Features:** Compact module layout, custom color glyphs, and high-quality image rendering.
-- **Logo:** `marin.png`
+## Startup
 
-### 2. 🐚 Tmux Optimized (`config-tmux.jsonc`)
-Tmux often struggles with inline image protocols. This configuration swaps the image for a clean **ASCII art** logo (`ascii.txt`) to ensure a consistent experience without graphical glitches.
-- **Key Features:** Nerd Font icons (, , ), magenta/green accents, and a minimal footprint.
-- **Logo:** `ascii.txt`
+Automatically choose the ASCII preset inside `tmux` and an image preset in `kitty` or `ghostty`:
 
-### 3. 🍱 Standard "Anya" Layout (`config.jsonc`)
-The "Kitchen Sink" configuration. It provides exhaustive details about your hardware, software, and environment.
-- **Key Features:** Detailed bars for RAM/Disk usage, CPU temperature monitoring, and comprehensive system pathing.
-- **Logo:** `anya.png`
+</div>
 
----
-
-## 🛠️ Dynamic Startup Setup
-
-To automatically use the best configuration based on whether you are inside a Tmux session, add the following snippet to your `.zshrc` or `.bashrc`:
-
-```bash
-# fastfetch on startup launch
-if [[ -n "$TMUX" ]]; then
-    # Use ASCII config for Tmux compatibility
+```fish
+# ~/.config/fish/config.fish
+if set -q TMUX
     fastfetch --config ~/.config/fastfetch/config-tmux.jsonc
 else
-    # Use Image config for Kitty/Ghostty/etc
-    fastfetch --config ~/.config/fastfetch/config-marin.jsonc
+    fastfetch --config ~/.config/fastfetch/config-aoi.jsonc
+end
+```
+
+```bash
+# ~/.bashrc or ~/.zshrc
+if [[ -n "$TMUX" ]]; then
+    fastfetch --config ~/.config/fastfetch/config-tmux.jsonc
+else
+    fastfetch --config ~/.config/fastfetch/config-aoi.jsonc
 fi
 ```
 
----
-
-## 📸 Previews
-
-### Logos
-| Anya (`config.jsonc`) | Marin (`config-marin.jsonc`) |
-| :---: | :---: |
-| ![Anya](./anya.png) | ![Marin](./marin.png) |
-
-### Screenshots
-Below are full-terminal previews of the configurations in action:
-
-#### 1. Marin Layout (Standard)
-![Main Preview](./sample/2026-04-24-123241_hyprshot.png)
-
-#### 2. Tmux Layout (ASCII)
-![Tmux Preview](./sample/2026-04-24-123255_hyprshot.png)
-
-#### 3. Anya Layout (Detailed)
-![Anya Layout](./sample/2026-04-24-124236_hyprshot.png)
-
-#### 4. Anya Layout in Tmux
-![Anya Tmux](./sample/2026-04-24-124244_hyprshot.png)
+<div align="center">
 
 ---
 
-## 🚀 Installation
+## Setup
 
-1. Clone or copy these files to `~/.config/fastfetch/`.
-2. Ensure you have a **Nerd Font** installed for the icons to render correctly.
-3. If using images, ensure your terminal supports the `kitty-direct` protocol.
+Clone the repository to `~/.config/fastfetch`, ensure a Nerd Font and a `kitty-direct`-capable terminal are installed, and run any preset directly:
 
-```bash
-# Manual run examples:
-fastfetch --config ~/.config/fastfetch/config.jsonc
-fastfetch --config ~/.config/fastfetch/config-marin.jsonc
+</div>
+
+```sh
+git clone git@github.com:Bimbok/fastfetch.git ~/.config/fastfetch
+fastfetch
+```
+
+```sh
+fastfetch --config ~/.config/fastfetch/config-aoi.jsonc
 fastfetch --config ~/.config/fastfetch/config-tmux.jsonc
 ```
+
+<div align="center">
+
+---
+
+## Ecosystem
+
+| Project | Role | Repository |
+| :--- | :--- | :--- |
+| **hypr** | Native Hyprland Lua configuration | [Bimbok/hypr](https://github.com/Bimbok/hypr) |
+| **Tide-island-extended** | Dynamic Island shell, bar, and lockscreen for Wayland | [Bimbok/Tide-island-extended](https://github.com/Bimbok/Tide-island-extended) |
+| **fyzenor** | C++17 terminal file manager with Kitty Graphics previews | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
+| **kitty** | Kitty terminal configuration and session layouts | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
+| **nvim** | LazyVim-based Neovim configuration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
+
+---
+
+## License
+
+<sub>Personal configuration; reuse and modify freely.</sub>
+
+</div>

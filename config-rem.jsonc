@@ -12,8 +12,12 @@
   "logo": {
     "type": "kitty-direct",
     "source": "~/.config/fastfetch/demon-rem.png",
-    "width": 21,
-    "height": 12,
+    "width": 19,
+    "height": 10,
+    "padding": {
+      "top": 1,
+      "left": 10,
+    },
   },
   "modules": [
     "break",

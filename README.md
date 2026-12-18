@@ -136,11 +136,16 @@ fastfetch --config ~/.config/fastfetch/config-tmux.jsonc
 
 | Project | Role | Repository |
 | :--- | :--- | :--- |
+| **matugen** | Wallpaper-driven Material You theming engine | [Bimbok/matugen](https://github.com/Bimbok/matugen) |
 | **hypr** | Native Hyprland Lua configuration | [Bimbok/hypr](https://github.com/Bimbok/hypr) |
 | **Tide-island-extended** | Dynamic Island shell, bar, and lockscreen for Wayland | [Bimbok/Tide-island-extended](https://github.com/Bimbok/Tide-island-extended) |
 | **fyzenor** | C++17 terminal file manager with Kitty Graphics previews | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
 | **kitty** | Kitty terminal configuration and session layouts | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
+| **fish** | Cached Fish shell running fastfetch greetings | [Bimbok/fish](https://github.com/Bimbok/fish) |
 | **nvim** | LazyVim-based Neovim configuration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
+| **tmux** | Tmux configuration triggering the ASCII fallback preset | [Bimbok/tmux](https://github.com/Bimbok/tmux) |
+| **yazi** | Yazi terminal file manager configuration | [Bimbok/yazi](https://github.com/Bimbok/yazi) |
+| **mpv** | Wayland mpv configuration with Tethys OSC | [Bimbok/mpv](https://github.com/Bimbok/mpv) |
 
 ---
 
